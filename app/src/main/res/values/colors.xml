@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ithuba_primary">#1B5E20</color>
+    <color name="ithuba_secondary">#FBC02D</color>
+    <color name="ithuba_background">#F5F5F5</color>
+    <color name="ithuba_on_primary">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="grey">#757575</color>
+</resources>

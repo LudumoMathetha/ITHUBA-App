@@ -62,6 +62,12 @@ fun MainScreen() {
                     icon = { Text("📜") },
                     label = { Text("History") }
                 )
+                NavigationBarItem(
+                    selected = false,
+                    onClick = { navController.navigate("reports") },
+                    icon = { Text("📊") },
+                    label = { Text("Reports") }
+                )
             }
         }
     ) { innerPadding ->
@@ -74,6 +80,7 @@ fun MainScreen() {
             composable("dashboard") { DashboardScreen(viewModel) }
             composable("add_expense") { AddExpenseScreen(viewModel) }
             composable("history") { HistoryScreen(viewModel) }
+            composable("reports") { ReportsScreen(viewModel) }
         }
     }
 }

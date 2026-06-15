@@ -23,6 +23,8 @@ import java.util.Locale
 fun DashboardScreen(viewModel: BudgetViewModel) {
     var categoryName by remember { mutableStateOf("") }
     val categories by viewModel.allCategories.observeAsState(emptyList())
+    // For gamification, let's observe some expenses
+    val expenses by viewModel.getExpenses("2024-01-01", "2024-12-31").observeAsState(emptyList())
     
     // Goals state - student note: "Keeping track of spending limits"
     var minGoal by remember { mutableDoubleStateOf(100.0) }
@@ -103,6 +105,62 @@ fun DashboardScreen(viewModel: BudgetViewModel) {
         // Displaying categories from the database
         items(categories) { category ->
             Text("- ${category.name}", modifier = Modifier.padding(start = 8.dp))
+        }
+
+        item {
+            Text("Your Achievements 🏆", style = MaterialTheme.typography.titleMedium)
+            AchievementSection(expenses)
+        }
+    }
+}
+
+/**
+ * AchievementSection - Gamification logic!
+ * I'm checking the data to see if the user deserves a badge.
+ */
+@Composable
+fun AchievementSection(expenses: List<com.example.ithuba.data.Expense>) {
+    Row(modifier = Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Badge 1: Getting Started
+        BadgeItem(
+            name = "Newbie",
+            icon = "🌱",
+            isUnlocked = expenses.isNotEmpty(),
+            desc = "Logged your first expense!"
+        )
+        
+        // Badge 2: Consistent Logger
+        BadgeItem(
+            name = "Tracker",
+            icon = "📈",
+            isUnlocked = expenses.size >= 5,
+            desc = "Logged 5+ expenses!"
+        )
+
+        // Badge 3: Big Spender or Budget Saver?
+        BadgeItem(
+            name = "Pro",
+            icon = "💎",
+            isUnlocked = expenses.any { it.amount > 1000 },
+            desc = "Logged a big entry!"
+        )
+    }
+}
+
+@Composable
+fun BadgeItem(name: String, icon: String, isUnlocked: Boolean, desc: String) {
+    Card(
+        modifier = Modifier.width(100.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isUnlocked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceVariant
+        )
+    ) {
+        Column(modifier = Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(if (isUnlocked) icon else "🔒", style = MaterialTheme.typography.headlineSmall)
+            Text(name, style = MaterialTheme.typography.labelMedium)
+            if (isUnlocked) {
+                Text(desc, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(top = 4.dp))
+            }
         }
     }
 }
